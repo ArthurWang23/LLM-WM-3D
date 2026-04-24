@@ -1,0 +1,25 @@
+phase: 1.8
+target: phase1-all
+description: Run all Phase 1 scaffold checks and build an acceptance report.
+
+checks:
+  - make smoke
+  - make phase1-smoke
+  - make phase1-rgbd
+  - make phase1-builder
+  - make phase1-manifest
+  - make phase1-loader
+  - make phase1-adapter
+  - make phase1-benchmark
+  - python scripts/build_phase1_report.py
+
+outputs:
+  report_markdown: outputs/phase1_report.md
+  report_json: outputs/phase1_report.json
+
+acceptance:
+  query_api_answers_sample_questions: true
+  rgbd_observations_generate_occupancy: true
+  manifest_loader_connects_to_builder: true
+  adapter_contract_connects_to_pipeline: true
+  reasoning_fixture_available: true

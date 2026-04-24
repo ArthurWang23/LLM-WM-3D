@@ -1,0 +1,21 @@
+.DS_Store
+.idea/
+.venv/
+__pycache__/
+.pycache/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data and generated outputs can be large.
+data/raw/**
+data/rendered/**
+data/processed/**
+outputs/**
+!data/README.md
+!outputs/README.md
+!**/.gitkeep
+
+# Research source PDFs kept in the workspace should not be committed by default.
+*.pdf

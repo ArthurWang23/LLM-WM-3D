@@ -1,0 +1,25 @@
+phase: "1.9"
+name: "standard_3d_backend_compatibility"
+description: "Add optional standard package backends before formal Phase 2 experiments."
+
+default_backend: "scaffold_occupancy"
+
+optional_backends:
+  open3d:
+    role: "RGB-D fusion, voxel grids, TSDF reconstruction, point clouds"
+    activation: "make setup-3d"
+    phase2_use: "preferred first formal WM construction backend"
+  trimesh:
+    role: "mesh loading, bounds, proximity, collision-style geometry queries"
+    activation: "make setup-3d"
+    phase2_use: "preferred geometry-query support backend"
+
+boundary:
+  - "Do not claim novelty in TSDF, mesh processing, or low-level reconstruction."
+  - "Keep Query API, object/relation abstraction, and LLM orchestration as the research surface."
+  - "Do not add real robot execution, low-level control, tactile/deformable objects, or large-model training."
+
+outputs:
+  directory: "outputs/phase1_standard_backends"
+  summary: "summary.json"
+  markdown: "summary.md"

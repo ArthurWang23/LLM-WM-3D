@@ -1,0 +1,38 @@
+phase: "2.2"
+name: "image_only_view_protocol"
+description: "Export LMM-ready rendered view assets and freeze common/uncommon viewpoint splits."
+
+model_calls: false
+scene_source: "synthetic_tabletop_rendered_rgbd"
+
+view_sets:
+  common_multiview:
+    robustness_split: "common"
+    camera_ids:
+      - front_high
+      - right_high
+    method: "baseline_a_image_only_stub"
+  uncommon_oblique_single:
+    robustness_split: "uncommon"
+    camera_ids:
+      - left_oblique_high
+    method: "baseline_a_image_only_stub"
+  all_multiview:
+    robustness_split: "diagnostic"
+    camera_ids:
+      - front_high
+      - right_high
+      - left_oblique_high
+    method: "debug_only"
+
+outputs:
+  directory: "outputs/phase2_view_protocol"
+  images: "images/"
+  protocol: "view_protocol.json"
+  image_only_requests: "image_only_requests.jsonl"
+  view_task_matrix: "view_task_matrix.csv"
+
+boundaries:
+  - "Do not call a real LMM in Phase 2.2."
+  - "Do not change task labels or WM query metrics."
+  - "Do not introduce robot execution or low-level action generation."

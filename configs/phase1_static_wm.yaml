@@ -1,0 +1,27 @@
+phase: 1
+scene:
+  fixture: synthetic_tabletop_v0
+  coordinate_frame: right_handed_z_up
+
+world_model:
+  representation: occupancy
+  voxel_size_m: 0.05
+  padding_m: 0.05
+
+outputs:
+  root: outputs/phase1_static_wm
+  object_table: outputs/phase1_static_wm/object_table.json
+  region_table: outputs/phase1_static_wm/region_table.json
+  relation_table: outputs/phase1_static_wm/relation_table.json
+  occupancy_summary: outputs/phase1_static_wm/occupancy_summary.json
+  query_results: outputs/phase1_static_wm/query_results.json
+
+smoke_queries:
+  - QueryPose(mug_1)
+  - QueryDistance(mug_1, plate_1)
+  - QueryRelation(mug_1, plate_1)
+  - QueryRelation(mug_1, table_1)
+  - QueryRegionOccupancy(left_free_region)
+  - QueryRegionOccupancy(center_occupied_region)
+  - QueryObjectsInRegion(center_occupied_region)
+  - QuerySupport(mug_1)

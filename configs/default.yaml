@@ -1,0 +1,55 @@
+project:
+  name: explicit_3d_wm_llm
+  phase: 0
+  scope:
+    real_robot: false
+    low_level_control: false
+    tactile_or_deformable: false
+    large_model_training: false
+
+paths:
+  data_root: data
+  raw_data: data/raw
+  rendered_data: data/rendered
+  processed_data: data/processed
+  outputs: outputs
+  tables: outputs/tables
+  figures: outputs/figures
+
+world_model:
+  representation: occupancy
+  voxel_size_m: 0.05
+  coordinate_frame: right_handed_z_up
+
+query_api:
+  required_queries:
+    - QueryPose
+    - QueryDistance
+    - QueryRelation
+    - QueryRegionOccupancy
+    - QueryObjectsInRegion
+    - QuerySupport
+  optional_queries:
+    - PredictPostState
+
+skills:
+  allowed:
+    - pick
+    - place
+    - move
+    - open
+    - close
+    - remove_obstacle
+
+evaluation:
+  reasoning_metrics:
+    - accuracy
+    - uncommon_view_robustness
+    - token_usage
+    - latency
+  orchestration_metrics:
+    - plan_correctness
+    - grounding_accuracy
+    - plan_validity
+    - token_count
+    - query_count

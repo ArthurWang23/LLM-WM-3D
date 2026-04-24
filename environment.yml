@@ -1,0 +1,17 @@
+name: explicit-3d-wm-llm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pydantic
+  - pyyaml
+  - pandas
+  - tabulate
+  - matplotlib
+  - tqdm
+  - pytest
+  - pip
+  - pip:
+      - -r requirements-3d.txt

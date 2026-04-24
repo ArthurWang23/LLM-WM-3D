@@ -1,0 +1,38 @@
+phase: "2.4"
+name: "external_response_ingestion"
+description: "Ingest external LMM/LLM JSONL responses into Phase 2 prediction and robustness tables."
+
+model_calls: false
+
+accepted_response_formats:
+  raw_text:
+    required:
+      - request_id
+      - raw_text
+    raw_text_schema: "{task_id, answer, confidence?, tool_calls?, notes?}"
+  structured_row:
+    required:
+      - request_id
+      - task_id
+      - answer
+    optional:
+      - confidence
+      - tool_calls
+      - notes
+
+inputs:
+  request_manifest: "outputs/phase2_response_ingestion/request_manifest.jsonl"
+  response_template: "outputs/phase2_response_ingestion/response_template.jsonl"
+
+outputs:
+  directory: "outputs/phase2_response_ingestion"
+  mock_responses: "mock_responses.jsonl"
+  parsed_predictions: "parsed_predictions.jsonl"
+  ingestion_errors: "ingestion_errors.jsonl"
+  main_table: "main_table.csv"
+  delta_table: "robustness_delta_table.csv"
+
+boundaries:
+  - "Do not call a real LMM/LLM inside Phase 2.4."
+  - "Do not bind the repository to one model provider."
+  - "Do not interpret mock-response scores as paper results."

@@ -1,0 +1,44 @@
+phase: 1.5
+manifest_schema:
+  schema_version: "1.0"
+  required_scene_fields:
+    - manifest_id
+    - dataset_name
+    - scene_id
+    - source_type
+    - data_root
+    - coordinate_frame
+    - unit_scale_to_meters
+  required_frame_fields:
+    - frame_id
+    - camera_id
+    - depth_path
+    - intrinsics
+    - camera_to_world
+    - depth_scale_to_meters
+  optional_frame_fields:
+    - rgb_path
+    - instance_path
+    - semantic_path
+    - timestamp
+    - split
+    - tags
+  optional_annotation_files:
+    - mesh_path
+    - object_table_path
+    - region_table_path
+    - relation_table_path
+    - semantic_label_map_path
+
+validation:
+  check_paths: true
+  require_depth: true
+  require_4x4_camera_to_world: true
+  warn_without_rgb: true
+  warn_without_instance_or_semantic: true
+
+outputs:
+  root: outputs/phase1_manifest
+  example_manifest: outputs/phase1_manifest/example_manifest.json
+  validation: outputs/phase1_manifest/validation.json
+  manifest_summary: outputs/phase1_manifest/manifest_summary.md

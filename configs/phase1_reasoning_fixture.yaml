@@ -1,0 +1,24 @@
+phase: 1.2
+scene:
+  fixture: synthetic_tabletop_v0
+
+task_fixture:
+  output_dir: outputs/phase1_reasoning_fixture
+  task_types:
+    - relation_bool
+    - support
+    - distance_compare
+    - region_occupancy
+    - objects_in_region
+    - region_occupancy_compare
+
+evaluation:
+  primary_metric: accuracy
+  answer_matching: exact_match
+  oracle_method: oracle_query_api
+
+baseline_payloads:
+  image_only: pending_rendered_views
+  serialized_graph_json: ready_for_prompt_adapter
+  graph_only_query: ready_for_tool_adapter
+  explicit_3d_wm_query: ready_for_tool_adapter

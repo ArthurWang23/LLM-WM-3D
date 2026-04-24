@@ -1,0 +1,26 @@
+phase: 1.6
+input:
+  manifest_path: outputs/phase1_manifest/example_manifest.json
+  base_dir: .
+  requires: make phase1-manifest
+
+loader:
+  name: ManifestRGBDLoader
+  responsibilities:
+    - validate manifest
+    - resolve frame and annotation paths
+    - load rgb/depth/instance arrays
+    - reconstruct camera pose from camera_to_world
+    - load Scene from object and region annotation tables
+
+world_model:
+  builder: WorldModelBuilder.from_rendered_rgbd
+  representation: occupancy
+  output_contract: WorldModelBuildArtifact
+
+outputs:
+  root: outputs/phase1_manifest_loader
+  load_summary: outputs/phase1_manifest_loader/load_summary.json
+  artifact_summary: outputs/phase1_manifest_loader/artifact_summary.json
+  query_results: outputs/phase1_manifest_loader/query_results.json
+  query_results_markdown: outputs/phase1_manifest_loader/query_results.md

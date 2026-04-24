@@ -1,0 +1,36 @@
+phase: 1.3
+scene:
+  fixture: synthetic_tabletop_v0
+
+renderer:
+  type: synthetic_aabb_raycast
+  observation_type:
+    - rgb
+    - depth
+    - instance_id
+  width: 80
+  height: 60
+  fov_degrees: 70.0
+  cameras:
+    - front_high
+    - right_high
+    - left_oblique_high
+
+world_model:
+  generation: fuse_rendered_rgbd_observations
+  representation: occupancy
+  voxel_size_m: 0.05
+
+outputs:
+  root: outputs/phase1_rgbd_wm
+  camera_manifest: outputs/phase1_rgbd_wm/camera_manifest.json
+  observation_summary: outputs/phase1_rgbd_wm/observation_summary.json
+  array_manifest: outputs/phase1_rgbd_wm/array_manifest.json
+  fusion_summary: outputs/phase1_rgbd_wm/fusion_summary.json
+  occupancy_summary: outputs/phase1_rgbd_wm/occupancy_summary.json
+  query_results: outputs/phase1_rgbd_wm/query_results.json
+
+scope_note:
+  this_is_scaffold: true
+  limitation: Uses synthetic AABB raycasting and simulator-provided instance ids.
+  next_research_step: Replace synthetic raycasting with public scene renderings or RGB-D sequences.

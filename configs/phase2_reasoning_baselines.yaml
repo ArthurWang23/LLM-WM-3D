@@ -1,0 +1,33 @@
+phase: 2.0
+description: Baseline runner skeletons for 3D reasoning fixture.
+
+scope:
+  llm_calls: false
+  lmm_calls: false
+  purpose: unify prediction, metrics, and result table contracts before real model adapters
+
+methods:
+  baseline_a_image_only_stub:
+    status: pending_rendered_view_selection
+    input: image_only
+  baseline_b_serialized_graph_json:
+    status: deterministic_skeleton
+    input: serialized object/region/relation tables
+  baseline_c_graph_only_query:
+    status: deterministic_skeleton
+    input: graph/object query API
+    blocked_queries:
+      - QueryRegionOccupancy
+  ours_explicit_3d_wm_query:
+    status: deterministic_skeleton
+    input: full structured query API
+
+outputs:
+  root: outputs/phase2_reasoning_baselines
+  run_outputs: outputs/phase2_reasoning_baselines/run_outputs.json
+  predictions_jsonl: outputs/phase2_reasoning_baselines/predictions.jsonl
+  metrics_json: outputs/phase2_reasoning_baselines/metrics.json
+  main_table_csv: outputs/phase2_reasoning_baselines/main_table.csv
+  main_table_markdown: outputs/phase2_reasoning_baselines/main_table.md
+  main_table_latex: outputs/phase2_reasoning_baselines/main_table.tex
+  unsupported_tasks: outputs/phase2_reasoning_baselines/unsupported_tasks.json

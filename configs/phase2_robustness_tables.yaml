@@ -1,0 +1,34 @@
+phase: "2.3"
+name: "robustness_aware_reasoning_tables"
+description: "Aggregate Phase 2 reasoning predictions by common/uncommon viewpoint split."
+
+model_calls: false
+
+robustness_splits:
+  - common
+  - uncommon
+
+methods:
+  view_conditioned:
+    - baseline_a_image_only_stub
+  view_invariant:
+    - baseline_b_serialized_graph_json
+    - baseline_c_graph_only_query
+    - ours_explicit_3d_wm_query
+
+aggregation:
+  duplicate_view_invariant_predictions_across_splits: true
+  reason: "Serialized graph and query baselines consume scene-level structure rather than camera images."
+
+outputs:
+  directory: "outputs/phase2_robustness_tables"
+  condition_matrix: "condition_matrix.csv"
+  predictions: "predictions_by_condition.jsonl"
+  main_table: "main_table.csv"
+  delta_table: "robustness_delta_table.csv"
+  by_task_type: "by_task_type.csv"
+
+boundaries:
+  - "Do not interpret stub image-only rows as model performance."
+  - "Do not call a real LMM/LLM in Phase 2.3."
+  - "Do not change task labels or Query API contracts."

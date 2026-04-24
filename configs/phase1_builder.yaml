@@ -1,0 +1,33 @@
+phase: 1.4
+builder:
+  name: WorldModelBuilder
+  artifact_contract:
+    - source
+    - scene
+    - world_model
+    - relation_table
+    - config
+    - metadata
+  supported_sources:
+    objects:
+      status: scaffold_oracle_path
+      generation: scene object AABBs -> voxel occupancy
+    rendered_rgbd:
+      status: scaffold_observation_path
+      generation: multi-view RGB-D + camera poses -> depth backprojection -> voxel occupancy
+    public_dataset_manifest:
+      status: reserved
+      generation: RGB-D/depth + camera poses + labels -> occupancy/TSDF -> abstraction
+
+world_model:
+  representation: occupancy
+  voxel_size_m: 0.05
+  padding_m: 0.05
+  coordinate_frame: right_handed_z_up
+
+outputs:
+  root: outputs/phase1_builder
+  artifact_summaries: outputs/phase1_builder/artifact_summaries.json
+  artifact_tables: outputs/phase1_builder/artifact_tables.json
+  query_comparison: outputs/phase1_builder/query_comparison.json
+  query_comparison_markdown: outputs/phase1_builder/query_comparison.md

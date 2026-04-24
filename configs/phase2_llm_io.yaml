@@ -1,0 +1,27 @@
+phase: "2.1"
+name: "offline_llm_lmm_io_contract"
+description: "Freeze request, tool, response, usage, and result-export contracts before real model adapters."
+
+scene_source: "synthetic_static_tabletop_fixture"
+model_calls: false
+token_accounting: "deterministic_estimate"
+
+methods:
+  - baseline_a_image_only_stub
+  - baseline_b_serialized_graph_json
+  - baseline_c_graph_only_query
+  - ours_explicit_3d_wm_query
+
+outputs:
+  directory: "outputs/phase2_llm_io"
+  request_packages: "requests.jsonl"
+  mock_responses: "mock_responses.jsonl"
+  parsed_predictions: "parsed_predictions.jsonl"
+  usage_records: "usage_records.csv"
+  main_table: "main_table.csv"
+  tool_schemas: "tool_schemas.json"
+
+boundaries:
+  - "No real LLM/LMM API call in Phase 2.1."
+  - "No model training or fine-tuning."
+  - "No real robot execution or low-level control."

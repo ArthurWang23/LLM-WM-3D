@@ -1,0 +1,5 @@
+# Optional Phase 1+ dependencies. Install only when building 3D geometry
+# pipelines or rendering adapters.
+open3d>=0.18
+trimesh>=4.4
+networkx>=3.3

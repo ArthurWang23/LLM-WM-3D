@@ -1,0 +1,35 @@
+phase: 1.7
+adapter_contract:
+  base_class: DatasetAdapter
+  config: DatasetAdapterConfig
+  result: DatasetAdapterResult
+  required_steps:
+    - inspect_native_dataset_layout
+    - export_or_reference_rgb_depth_instance_semantic_files
+    - write_annotation_files_when_available
+    - emit_dataset_manifest
+    - validate_manifest_schema_and_paths
+
+example_adapter:
+  name: SyntheticRenderedRGBDAdapter
+  purpose: runnable contract example
+  output_dir: outputs/phase1_adapter/synthetic_rendered_rgbd
+  split: adapter_smoke
+
+external_template:
+  name: ExternalRGBDAdapterTemplate
+  purpose: subclass for ScanNet, Habitat, Replica, or custom renderers
+  implemented: false
+
+downstream_contract:
+  loader: ManifestRGBDLoader
+  builder: WorldModelBuilder.from_rendered_rgbd
+  query_api: WorldModelQueryAPI
+
+outputs:
+  root: outputs/phase1_adapter
+  adapter_result: outputs/phase1_adapter/adapter_result.json
+  load_summary: outputs/phase1_adapter/load_summary.json
+  artifact_summary: outputs/phase1_adapter/artifact_summary.json
+  query_results: outputs/phase1_adapter/query_results.json
+  adapter_report: outputs/phase1_adapter/adapter_report.md
